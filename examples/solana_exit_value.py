@@ -3,17 +3,19 @@
 
 Wallets value each token at its last trade. For long-tail tokens with thin
 pools, selling pushes the price down as you go, so the real exit is lower.
-This example prices each position on the way out from one onchain endpoint:
+This example prices each position on the way out from two onchain endpoints:
 
 - /onchain/wallets/{address}/balances: holdings, value, and
   total_reserve_in_usd (liquidity across all of a token's pools)
+- /onchain/networks/solana/tokens/{address}/top_holders: who holds more
+  of the largest position and would reach the exit first
 
 The exit estimate treats a token's combined liquidity as one 50/50
 constant-product pool. Concentrated-liquidity pools are usually deeper near
 the price than raw reserves suggest, so read it as a conservative estimate,
 not a quote.
 
-Needs an API key on a plan that includes the wallet endpoints:
+Needs an API key on a plan that includes the wallet and holder endpoints:
 
     COINGECKO_PRO_API_KEY=... python examples/solana_exit_value.py <wallet>
 """
@@ -95,6 +97,26 @@ def main() -> None:
         )
     if shown > 0:
         print(f"\nShown {usd(shown)}, fetched if sold now {usd(fetched)} (-{(1 - fetched / shown) * 100:.1f}%)")
+
+    # Exit queue: holders of the largest position who hold more than this wallet
+    # can sell first and drain the pool before you get there.
+    if not positions:
+        return
+    largest = positions[0]
+    holders = client.onchain.networks.tokens.top_holders.get(largest.address, network="solana")
+    ahead = [h for h in holders.data.attributes.holders if h.address != wallet and float(h.value) > largest.value]
+    ahead_usd = sum(float(h.value) for h in ahead)
+
+    # Bigger holders sell into the pool first; this wallet sells into what's left.
+    # Measured at today's price: the pool starts with `side` USD of each asset.
+    # After the queue sells `ahead_usd` of tokens, the token side is side + ahead_usd
+    # and the USD side is side**2 / (side + ahead_usd).
+    side = largest.reserve / 2
+    usd_left = side * side / (side + ahead_usd) if side > 0 else 0.0
+    after_queue = usd_left * largest.value / (side + ahead_usd + largest.value) * (1 - SWAP_FEE)
+
+    print(f"\nExit queue for {largest.symbol}: {len(ahead)} top holders hold more than this wallet.")
+    print(f"If they sell first, this position fetches {usd(after_queue)} of its {usd(largest.value)} shown value.")
 
 
 if __name__ == "__main__":
