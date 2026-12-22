@@ -151,8 +151,8 @@ class RwasResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RwaGetListResponse:
         """
-        To query all the supported tokenized real world assets (RWAs) on CoinGecko with
-        RWA ID, name and symbol
+        To query all the supported real world assets (RWAs) on CoinGecko with RWA ID,
+        name and symbol
 
         Args:
           asset_type: Filter by RWA asset type.
@@ -182,6 +182,7 @@ class RwasResource(SyncAPIResource):
         *,
         asset_type: Literal["stock", "commodity", "etf"] | Omit = omit,
         ids: str | Omit = omit,
+        include_non_tokenized: bool | Omit = omit,
         issuer: str | Omit = omit,
         names: str | Omit = omit,
         order: Literal["market_cap_asc", "market_cap_desc", "volume_asc", "volume_desc", "id_asc", "id_desc"]
@@ -231,6 +232,8 @@ class RwasResource(SyncAPIResource):
           ids: RWAs' IDs, comma-separated if querying more than 1 RWA. \\**refers to
               [`/rwas/list`](/reference/rwas-list)
 
+          include_non_tokenized: Include non-tokenized RWAs, which have no tokenized market data. Default: false
+
           issuer: Filter based on RWAs' issuer. \\**refers to
               [`/rwas/issuers/list`](/reference/rwas-issuers-list)
 
@@ -270,6 +273,7 @@ class RwasResource(SyncAPIResource):
                     {
                         "asset_type": asset_type,
                         "ids": ids,
+                        "include_non_tokenized": include_non_tokenized,
                         "issuer": issuer,
                         "names": names,
                         "order": order,
@@ -389,8 +393,8 @@ class AsyncRwasResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RwaGetListResponse:
         """
-        To query all the supported tokenized real world assets (RWAs) on CoinGecko with
-        RWA ID, name and symbol
+        To query all the supported real world assets (RWAs) on CoinGecko with RWA ID,
+        name and symbol
 
         Args:
           asset_type: Filter by RWA asset type.
@@ -420,6 +424,7 @@ class AsyncRwasResource(AsyncAPIResource):
         *,
         asset_type: Literal["stock", "commodity", "etf"] | Omit = omit,
         ids: str | Omit = omit,
+        include_non_tokenized: bool | Omit = omit,
         issuer: str | Omit = omit,
         names: str | Omit = omit,
         order: Literal["market_cap_asc", "market_cap_desc", "volume_asc", "volume_desc", "id_asc", "id_desc"]
@@ -469,6 +474,8 @@ class AsyncRwasResource(AsyncAPIResource):
           ids: RWAs' IDs, comma-separated if querying more than 1 RWA. \\**refers to
               [`/rwas/list`](/reference/rwas-list)
 
+          include_non_tokenized: Include non-tokenized RWAs, which have no tokenized market data. Default: false
+
           issuer: Filter based on RWAs' issuer. \\**refers to
               [`/rwas/issuers/list`](/reference/rwas-issuers-list)
 
@@ -508,6 +515,7 @@ class AsyncRwasResource(AsyncAPIResource):
                     {
                         "asset_type": asset_type,
                         "ids": ids,
+                        "include_non_tokenized": include_non_tokenized,
                         "issuer": issuer,
                         "names": names,
                         "order": order,

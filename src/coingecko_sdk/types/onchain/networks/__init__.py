@@ -12,7 +12,9 @@ from .new_pool_get_params import NewPoolGetParams as NewPoolGetParams
 from .dex_get_pools_params import DexGetPoolsParams as DexGetPoolsParams
 from .new_pool_get_response import NewPoolGetResponse as NewPoolGetResponse
 from .dex_get_pools_response import DexGetPoolsResponse as DexGetPoolsResponse
+from .stats_chart_get_params import StatsChartGetParams as StatsChartGetParams
 from .pool_get_address_params import PoolGetAddressParams as PoolGetAddressParams
+from .stats_chart_get_response import StatsChartGetResponse as StatsChartGetResponse
 from .token_get_address_params import TokenGetAddressParams as TokenGetAddressParams
 from .trending_pool_get_params import TrendingPoolGetParams as TrendingPoolGetParams
 from .pool_get_address_response import PoolGetAddressResponse as PoolGetAddressResponse

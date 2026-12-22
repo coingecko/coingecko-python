@@ -17,6 +17,9 @@ class RwaGetMarketsParams(TypedDict, total=False):
     \\**refers to [`/rwas/list`](/reference/rwas-list)
     """
 
+    include_non_tokenized: bool
+    """Include non-tokenized RWAs, which have no tokenized market data. Default: false"""
+
     issuer: str
     """Filter based on RWAs' issuer.
 

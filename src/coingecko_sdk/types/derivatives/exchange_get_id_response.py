@@ -34,7 +34,7 @@ class Ticker(BaseModel):
     bid_ask_spread: float
     """Derivative bid-ask spread"""
 
-    coin_id: str
+    coin_id: Optional[str] = None
     """Derivative base asset coin ID"""
 
     contract_type: str
@@ -72,6 +72,9 @@ class Ticker(BaseModel):
 
     open_interest_usd: float
     """Derivative open interest in USD"""
+
+    rwa_id: Optional[str] = None
+    """Derivative reference asset RWA ID"""
 
     symbol: str
     """Derivative ticker symbol"""

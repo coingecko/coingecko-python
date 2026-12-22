@@ -22,7 +22,7 @@ from .ohlc import (
     OhlcResourceWithStreamingResponse,
     AsyncOhlcResourceWithStreamingResponse,
 )
-from ...types import coin_get_id_params
+from ...types import coin_get_id_params, coin_get_megafilter_params
 from .history import (
     HistoryResource,
     AsyncHistoryResource,
@@ -115,6 +115,7 @@ from .circulating_supply_chart import (
     AsyncCirculatingSupplyChartResourceWithStreamingResponse,
 )
 from ...types.coin_get_id_response import CoinGetIDResponse
+from ...types.coin_get_megafilter_response import CoinGetMegafilterResponse
 
 __all__ = ["CoinsResource", "AsyncCoinsResource"]
 
@@ -266,6 +267,229 @@ class CoinsResource(SyncAPIResource):
             cast_to=CoinGetIDResponse,
         )
 
+    def get_megafilter(
+        self,
+        *,
+        vs_currency: str,
+        asset_platform_id: str | Omit = omit,
+        category: str | Omit = omit,
+        exchange_id: str | Omit = omit,
+        fdv_usd_max: float | Omit = omit,
+        fdv_usd_min: float | Omit = omit,
+        include_rehypothecated: bool | Omit = omit,
+        locale: Literal[
+            "ar",
+            "bg",
+            "cs",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fi",
+            "fr",
+            "he",
+            "hi",
+            "hr",
+            "hu",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "lt",
+            "nl",
+            "no",
+            "pl",
+            "pt",
+            "ro",
+            "ru",
+            "sk",
+            "sl",
+            "sv",
+            "th",
+            "tr",
+            "uk",
+            "vi",
+            "zh",
+            "zh-tw",
+        ]
+        | Omit = omit,
+        market_cap_fdv_ratio_max: float | Omit = omit,
+        market_cap_fdv_ratio_min: float | Omit = omit,
+        market_cap_usd_max: float | Omit = omit,
+        market_cap_usd_min: float | Omit = omit,
+        order: Literal[
+            "market_cap_desc",
+            "market_cap_asc",
+            "volume_desc",
+            "volume_asc",
+            "fdv_desc",
+            "fdv_asc",
+            "market_cap_fdv_ratio_desc",
+            "market_cap_fdv_ratio_asc",
+            "price_desc",
+            "price_asc",
+            "price_change_percentage_1h_desc",
+            "price_change_percentage_1h_asc",
+            "price_change_percentage_24h_desc",
+            "price_change_percentage_24h_asc",
+            "price_change_percentage_7d_desc",
+            "price_change_percentage_7d_asc",
+            "price_change_percentage_14d_desc",
+            "price_change_percentage_14d_asc",
+            "price_change_percentage_30d_desc",
+            "price_change_percentage_30d_asc",
+        ]
+        | Omit = omit,
+        page: int | Omit = omit,
+        precision: Literal[
+            "full",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+        ]
+        | Omit = omit,
+        price_change_percentage: str | Omit = omit,
+        price_change_percentage_duration: Literal["1h", "24h", "7d", "14d", "30d"] | Omit = omit,
+        price_change_percentage_max: float | Omit = omit,
+        price_change_percentage_min: float | Omit = omit,
+        price_usd_max: float | Omit = omit,
+        price_usd_min: float | Omit = omit,
+        sparkline: bool | Omit = omit,
+        volume_usd_max: float | Omit = omit,
+        volume_usd_min: float | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CoinGetMegafilterResponse:
+        """
+        To query all the supported coins based on various filters across categories,
+        exchanges and market metrics
+
+        Args:
+          vs_currency: Target currency of coins and market data. \\**refers to
+              [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies)
+
+          asset_platform_id: Filter based on asset platform ID. \\**refers to
+              [`/asset_platforms`](/reference/asset-platforms-list)
+
+          category: Filter based on coins' category. \\**refers to
+              [`/coins/categories/list`](/reference/coins-categories-list)
+
+          exchange_id: Filter based on exchange ID. \\**refers to
+              [`/exchanges/list`](/reference/exchanges-list)
+
+          fdv_usd_max: Maximum fully diluted valuation in USD
+
+          fdv_usd_min: Minimum fully diluted valuation in USD
+
+          include_rehypothecated: Include rehypothecated tokens in results. When true, returns
+              `market_cap_rank_with_rehypothecated` field. Default: false
+
+          locale: Language background. Default: en
+
+          market_cap_fdv_ratio_max: Maximum market cap to fully diluted valuation ratio Valid values: 0...1
+
+          market_cap_fdv_ratio_min: Minimum market cap to fully diluted valuation ratio Valid values: 0...1
+
+          market_cap_usd_max: Maximum market cap in USD
+
+          market_cap_usd_min: Minimum market cap in USD
+
+          order: Sort result by field. Default: market_cap_desc
+
+          page: Page through results. Default: 1
+
+          precision: Decimal places for currency price value
+
+          price_change_percentage: Include price change percentage timeframe, comma-separated if querying more than
+              1 timeframe. Valid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`
+
+          price_change_percentage_duration: Timeframe for `price_change_percentage_min` and `price_change_percentage_max`.
+              Required when either is set. Only used for filtering. To return price change
+              fields, use `price_change_percentage`.
+
+          price_change_percentage_max: Maximum price change percentage in USD
+
+          price_change_percentage_min: Minimum price change percentage in USD
+
+          price_usd_max: Maximum price in USD
+
+          price_usd_min: Minimum price in USD
+
+          sparkline: Include sparkline 7-day data. Default: false
+
+          volume_usd_max: Maximum 24hr trading volume in USD
+
+          volume_usd_min: Minimum 24hr trading volume in USD
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/coins/megafilter",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "vs_currency": vs_currency,
+                        "asset_platform_id": asset_platform_id,
+                        "category": category,
+                        "exchange_id": exchange_id,
+                        "fdv_usd_max": fdv_usd_max,
+                        "fdv_usd_min": fdv_usd_min,
+                        "include_rehypothecated": include_rehypothecated,
+                        "locale": locale,
+                        "market_cap_fdv_ratio_max": market_cap_fdv_ratio_max,
+                        "market_cap_fdv_ratio_min": market_cap_fdv_ratio_min,
+                        "market_cap_usd_max": market_cap_usd_max,
+                        "market_cap_usd_min": market_cap_usd_min,
+                        "order": order,
+                        "page": page,
+                        "precision": precision,
+                        "price_change_percentage": price_change_percentage,
+                        "price_change_percentage_duration": price_change_percentage_duration,
+                        "price_change_percentage_max": price_change_percentage_max,
+                        "price_change_percentage_min": price_change_percentage_min,
+                        "price_usd_max": price_usd_max,
+                        "price_usd_min": price_usd_min,
+                        "sparkline": sparkline,
+                        "volume_usd_max": volume_usd_max,
+                        "volume_usd_min": volume_usd_min,
+                    },
+                    coin_get_megafilter_params.CoinGetMegafilterParams,
+                ),
+            ),
+            cast_to=CoinGetMegafilterResponse,
+        )
+
 
 class AsyncCoinsResource(AsyncAPIResource):
     @cached_property
@@ -414,6 +638,229 @@ class AsyncCoinsResource(AsyncAPIResource):
             cast_to=CoinGetIDResponse,
         )
 
+    async def get_megafilter(
+        self,
+        *,
+        vs_currency: str,
+        asset_platform_id: str | Omit = omit,
+        category: str | Omit = omit,
+        exchange_id: str | Omit = omit,
+        fdv_usd_max: float | Omit = omit,
+        fdv_usd_min: float | Omit = omit,
+        include_rehypothecated: bool | Omit = omit,
+        locale: Literal[
+            "ar",
+            "bg",
+            "cs",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fi",
+            "fr",
+            "he",
+            "hi",
+            "hr",
+            "hu",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "lt",
+            "nl",
+            "no",
+            "pl",
+            "pt",
+            "ro",
+            "ru",
+            "sk",
+            "sl",
+            "sv",
+            "th",
+            "tr",
+            "uk",
+            "vi",
+            "zh",
+            "zh-tw",
+        ]
+        | Omit = omit,
+        market_cap_fdv_ratio_max: float | Omit = omit,
+        market_cap_fdv_ratio_min: float | Omit = omit,
+        market_cap_usd_max: float | Omit = omit,
+        market_cap_usd_min: float | Omit = omit,
+        order: Literal[
+            "market_cap_desc",
+            "market_cap_asc",
+            "volume_desc",
+            "volume_asc",
+            "fdv_desc",
+            "fdv_asc",
+            "market_cap_fdv_ratio_desc",
+            "market_cap_fdv_ratio_asc",
+            "price_desc",
+            "price_asc",
+            "price_change_percentage_1h_desc",
+            "price_change_percentage_1h_asc",
+            "price_change_percentage_24h_desc",
+            "price_change_percentage_24h_asc",
+            "price_change_percentage_7d_desc",
+            "price_change_percentage_7d_asc",
+            "price_change_percentage_14d_desc",
+            "price_change_percentage_14d_asc",
+            "price_change_percentage_30d_desc",
+            "price_change_percentage_30d_asc",
+        ]
+        | Omit = omit,
+        page: int | Omit = omit,
+        precision: Literal[
+            "full",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+        ]
+        | Omit = omit,
+        price_change_percentage: str | Omit = omit,
+        price_change_percentage_duration: Literal["1h", "24h", "7d", "14d", "30d"] | Omit = omit,
+        price_change_percentage_max: float | Omit = omit,
+        price_change_percentage_min: float | Omit = omit,
+        price_usd_max: float | Omit = omit,
+        price_usd_min: float | Omit = omit,
+        sparkline: bool | Omit = omit,
+        volume_usd_max: float | Omit = omit,
+        volume_usd_min: float | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CoinGetMegafilterResponse:
+        """
+        To query all the supported coins based on various filters across categories,
+        exchanges and market metrics
+
+        Args:
+          vs_currency: Target currency of coins and market data. \\**refers to
+              [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies)
+
+          asset_platform_id: Filter based on asset platform ID. \\**refers to
+              [`/asset_platforms`](/reference/asset-platforms-list)
+
+          category: Filter based on coins' category. \\**refers to
+              [`/coins/categories/list`](/reference/coins-categories-list)
+
+          exchange_id: Filter based on exchange ID. \\**refers to
+              [`/exchanges/list`](/reference/exchanges-list)
+
+          fdv_usd_max: Maximum fully diluted valuation in USD
+
+          fdv_usd_min: Minimum fully diluted valuation in USD
+
+          include_rehypothecated: Include rehypothecated tokens in results. When true, returns
+              `market_cap_rank_with_rehypothecated` field. Default: false
+
+          locale: Language background. Default: en
+
+          market_cap_fdv_ratio_max: Maximum market cap to fully diluted valuation ratio Valid values: 0...1
+
+          market_cap_fdv_ratio_min: Minimum market cap to fully diluted valuation ratio Valid values: 0...1
+
+          market_cap_usd_max: Maximum market cap in USD
+
+          market_cap_usd_min: Minimum market cap in USD
+
+          order: Sort result by field. Default: market_cap_desc
+
+          page: Page through results. Default: 1
+
+          precision: Decimal places for currency price value
+
+          price_change_percentage: Include price change percentage timeframe, comma-separated if querying more than
+              1 timeframe. Valid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`
+
+          price_change_percentage_duration: Timeframe for `price_change_percentage_min` and `price_change_percentage_max`.
+              Required when either is set. Only used for filtering. To return price change
+              fields, use `price_change_percentage`.
+
+          price_change_percentage_max: Maximum price change percentage in USD
+
+          price_change_percentage_min: Minimum price change percentage in USD
+
+          price_usd_max: Maximum price in USD
+
+          price_usd_min: Minimum price in USD
+
+          sparkline: Include sparkline 7-day data. Default: false
+
+          volume_usd_max: Maximum 24hr trading volume in USD
+
+          volume_usd_min: Minimum 24hr trading volume in USD
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/coins/megafilter",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "vs_currency": vs_currency,
+                        "asset_platform_id": asset_platform_id,
+                        "category": category,
+                        "exchange_id": exchange_id,
+                        "fdv_usd_max": fdv_usd_max,
+                        "fdv_usd_min": fdv_usd_min,
+                        "include_rehypothecated": include_rehypothecated,
+                        "locale": locale,
+                        "market_cap_fdv_ratio_max": market_cap_fdv_ratio_max,
+                        "market_cap_fdv_ratio_min": market_cap_fdv_ratio_min,
+                        "market_cap_usd_max": market_cap_usd_max,
+                        "market_cap_usd_min": market_cap_usd_min,
+                        "order": order,
+                        "page": page,
+                        "precision": precision,
+                        "price_change_percentage": price_change_percentage,
+                        "price_change_percentage_duration": price_change_percentage_duration,
+                        "price_change_percentage_max": price_change_percentage_max,
+                        "price_change_percentage_min": price_change_percentage_min,
+                        "price_usd_max": price_usd_max,
+                        "price_usd_min": price_usd_min,
+                        "sparkline": sparkline,
+                        "volume_usd_max": volume_usd_max,
+                        "volume_usd_min": volume_usd_min,
+                    },
+                    coin_get_megafilter_params.CoinGetMegafilterParams,
+                ),
+            ),
+            cast_to=CoinGetMegafilterResponse,
+        )
+
 
 class CoinsResourceWithRawResponse:
     def __init__(self, coins: CoinsResource) -> None:
@@ -421,6 +868,9 @@ class CoinsResourceWithRawResponse:
 
         self.get_id = to_raw_response_wrapper(
             coins.get_id,
+        )
+        self.get_megafilter = to_raw_response_wrapper(
+            coins.get_megafilter,
         )
 
     @cached_property
@@ -479,6 +929,9 @@ class AsyncCoinsResourceWithRawResponse:
         self.get_id = async_to_raw_response_wrapper(
             coins.get_id,
         )
+        self.get_megafilter = async_to_raw_response_wrapper(
+            coins.get_megafilter,
+        )
 
     @cached_property
     def categories(self) -> AsyncCategoriesResourceWithRawResponse:
@@ -536,6 +989,9 @@ class CoinsResourceWithStreamingResponse:
         self.get_id = to_streamed_response_wrapper(
             coins.get_id,
         )
+        self.get_megafilter = to_streamed_response_wrapper(
+            coins.get_megafilter,
+        )
 
     @cached_property
     def categories(self) -> CategoriesResourceWithStreamingResponse:
@@ -592,6 +1048,9 @@ class AsyncCoinsResourceWithStreamingResponse:
 
         self.get_id = async_to_streamed_response_wrapper(
             coins.get_id,
+        )
+        self.get_megafilter = async_to_streamed_response_wrapper(
+            coins.get_megafilter,
         )
 
     @cached_property

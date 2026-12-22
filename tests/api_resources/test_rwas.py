@@ -123,6 +123,7 @@ class TestRwas:
         rwa = client.rwas.get_markets(
             asset_type="stock",
             ids="ids",
+            include_non_tokenized=True,
             issuer="issuer",
             names="names",
             order="market_cap_asc",
@@ -265,6 +266,7 @@ class TestAsyncRwas:
         rwa = await async_client.rwas.get_markets(
             asset_type="stock",
             ids="ids",
+            include_non_tokenized=True,
             issuer="issuer",
             names="names",
             order="market_cap_asc",

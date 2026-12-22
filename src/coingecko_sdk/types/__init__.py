@@ -19,6 +19,7 @@ from .rwa_get_list_params import RwaGetListParams as RwaGetListParams
 from .search_get_response import SearchGetResponse as SearchGetResponse
 from .coin_get_id_response import CoinGetIDResponse as CoinGetIDResponse
 from .insight_get_response import InsightGetResponse as InsightGetResponse
+from .derivative_get_params import DerivativeGetParams as DerivativeGetParams
 from .exchange_get_response import ExchangeGetResponse as ExchangeGetResponse
 from .nft_get_list_response import NFTGetListResponse as NFTGetListResponse
 from .rwa_get_list_response import RwaGetListResponse as RwaGetListResponse
@@ -33,16 +34,24 @@ from .exchange_get_list_params import ExchangeGetListParams as ExchangeGetListPa
 from .nft_get_markets_response import NFTGetMarketsResponse as NFTGetMarketsResponse
 from .rwa_get_markets_response import RwaGetMarketsResponse as RwaGetMarketsResponse
 from .asset_platform_get_params import AssetPlatformGetParams as AssetPlatformGetParams
+from .coin_get_megafilter_params import CoinGetMegafilterParams as CoinGetMegafilterParams
 from .exchange_get_list_response import ExchangeGetListResponse as ExchangeGetListResponse
 from .exchange_rate_get_response import ExchangeRateGetResponse as ExchangeRateGetResponse
 from .asset_platform_get_response import AssetPlatformGetResponse as AssetPlatformGetResponse
+from .coin_get_megafilter_response import CoinGetMegafilterResponse as CoinGetMegafilterResponse
 from .token_list_get_all_json_response import TokenListGetAllJsonResponse as TokenListGetAllJsonResponse
 from .public_treasury_get_coin_id_params import PublicTreasuryGetCoinIDParams as PublicTreasuryGetCoinIDParams
 from .public_treasury_get_coin_id_response import PublicTreasuryGetCoinIDResponse as PublicTreasuryGetCoinIDResponse
 from .public_treasury_get_entity_id_params import PublicTreasuryGetEntityIDParams as PublicTreasuryGetEntityIDParams
+from .derivative_get_liquidation_map_params import (
+    DerivativeGetLiquidationMapParams as DerivativeGetLiquidationMapParams,
+)
 from .global_get_fear_and_greed_chart_params import GlobalGetFearAndGreedChartParams as GlobalGetFearAndGreedChartParams
 from .public_treasury_get_entity_id_response import (
     PublicTreasuryGetEntityIDResponse as PublicTreasuryGetEntityIDResponse,
+)
+from .derivative_get_liquidation_map_response import (
+    DerivativeGetLiquidationMapResponse as DerivativeGetLiquidationMapResponse,
 )
 from .global_get_fear_and_greed_chart_response import (
     GlobalGetFearAndGreedChartResponse as GlobalGetFearAndGreedChartResponse,
@@ -50,8 +59,14 @@ from .global_get_fear_and_greed_chart_response import (
 from .public_treasury_get_holding_chart_params import (
     PublicTreasuryGetHoldingChartParams as PublicTreasuryGetHoldingChartParams,
 )
+from .derivative_get_liquidation_heatmap_params import (
+    DerivativeGetLiquidationHeatmapParams as DerivativeGetLiquidationHeatmapParams,
+)
 from .public_treasury_get_holding_chart_response import (
     PublicTreasuryGetHoldingChartResponse as PublicTreasuryGetHoldingChartResponse,
+)
+from .derivative_get_liquidation_heatmap_response import (
+    DerivativeGetLiquidationHeatmapResponse as DerivativeGetLiquidationHeatmapResponse,
 )
 from .public_treasury_get_transaction_history_params import (
     PublicTreasuryGetTransactionHistoryParams as PublicTreasuryGetTransactionHistoryParams,

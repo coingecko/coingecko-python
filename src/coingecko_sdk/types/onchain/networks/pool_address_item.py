@@ -55,6 +55,9 @@ class AttributesTransactionsH1(BaseModel):
 
     sells: Optional[int] = None
 
+    unique_traders: Optional[int] = None
+    """Number of unique wallets that bought or sold within the timeframe"""
+
 
 class AttributesTransactionsH24(BaseModel):
     buyers: Optional[int] = None
@@ -64,6 +67,9 @@ class AttributesTransactionsH24(BaseModel):
     sellers: Optional[int] = None
 
     sells: Optional[int] = None
+
+    unique_traders: Optional[int] = None
+    """Number of unique wallets that bought or sold within the timeframe"""
 
 
 class AttributesTransactionsH6(BaseModel):
@@ -75,6 +81,9 @@ class AttributesTransactionsH6(BaseModel):
 
     sells: Optional[int] = None
 
+    unique_traders: Optional[int] = None
+    """Number of unique wallets that bought or sold within the timeframe"""
+
 
 class AttributesTransactionsM15(BaseModel):
     buyers: Optional[int] = None
@@ -84,6 +93,9 @@ class AttributesTransactionsM15(BaseModel):
     sellers: Optional[int] = None
 
     sells: Optional[int] = None
+
+    unique_traders: Optional[int] = None
+    """Number of unique wallets that bought or sold within the timeframe"""
 
 
 class AttributesTransactionsM30(BaseModel):
@@ -95,6 +107,9 @@ class AttributesTransactionsM30(BaseModel):
 
     sells: Optional[int] = None
 
+    unique_traders: Optional[int] = None
+    """Number of unique wallets that bought or sold within the timeframe"""
+
 
 class AttributesTransactionsM5(BaseModel):
     buyers: Optional[int] = None
@@ -104,6 +119,9 @@ class AttributesTransactionsM5(BaseModel):
     sellers: Optional[int] = None
 
     sells: Optional[int] = None
+
+    unique_traders: Optional[int] = None
+    """Number of unique wallets that bought or sold within the timeframe"""
 
 
 class AttributesTransactions(BaseModel):

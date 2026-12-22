@@ -15,12 +15,13 @@ Methods:
 Types:
 
 ```python
-from coingecko_sdk.types import CoinGetIDResponse
+from coingecko_sdk.types import CoinGetIDResponse, CoinGetMegafilterResponse
 ```
 
 Methods:
 
 - <code title="get /coins/{id}">client.coins.<a href="./src/coingecko_sdk/resources/coins/coins.py">get_id</a>(id, \*\*<a href="src/coingecko_sdk/types/coin_get_id_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/coin_get_id_response.py">CoinGetIDResponse</a></code>
+- <code title="get /coins/megafilter">client.coins.<a href="./src/coingecko_sdk/resources/coins/coins.py">get_megafilter</a>(\*\*<a href="src/coingecko_sdk/types/coin_get_megafilter_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/coin_get_megafilter_response.py">CoinGetMegafilterResponse</a></code>
 
 ## Categories
 
@@ -193,12 +194,18 @@ Methods:
 Types:
 
 ```python
-from coingecko_sdk.types import DerivativeGetResponse
+from coingecko_sdk.types import (
+    DerivativeGetResponse,
+    DerivativeGetLiquidationHeatmapResponse,
+    DerivativeGetLiquidationMapResponse,
+)
 ```
 
 Methods:
 
-- <code title="get /derivatives">client.derivatives.<a href="./src/coingecko_sdk/resources/derivatives/derivatives.py">get</a>() -> <a href="./src/coingecko_sdk/types/derivative_get_response.py">DerivativeGetResponse</a></code>
+- <code title="get /derivatives">client.derivatives.<a href="./src/coingecko_sdk/resources/derivatives/derivatives.py">get</a>(\*\*<a href="src/coingecko_sdk/types/derivative_get_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/derivative_get_response.py">DerivativeGetResponse</a></code>
+- <code title="get /derivatives/liquidation_heatmap">client.derivatives.<a href="./src/coingecko_sdk/resources/derivatives/derivatives.py">get_liquidation_heatmap</a>(\*\*<a href="src/coingecko_sdk/types/derivative_get_liquidation_heatmap_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/derivative_get_liquidation_heatmap_response.py">DerivativeGetLiquidationHeatmapResponse</a></code>
+- <code title="get /derivatives/liquidation_map">client.derivatives.<a href="./src/coingecko_sdk/resources/derivatives/derivatives.py">get_liquidation_map</a>(\*\*<a href="src/coingecko_sdk/types/derivative_get_liquidation_map_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/derivative_get_liquidation_map_response.py">DerivativeGetLiquidationMapResponse</a></code>
 
 ## Exchanges
 
@@ -560,6 +567,18 @@ Methods:
 - <code title="get /onchain/networks/{network}/pools/{pool_address}/trades">client.onchain.networks.pools.trades.<a href="./src/coingecko_sdk/resources/onchain/networks/pools/trades.py">get</a>(pool_address, \*, network, \*\*<a href="src/coingecko_sdk/types/onchain/networks/pools/trade_get_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/onchain/networks/pools/trade_get_response.py">TradeGetResponse</a></code>
 - <code title="get /onchain/networks/{network}/pools/{pool_address}/trades/range">client.onchain.networks.pools.trades.<a href="./src/coingecko_sdk/resources/onchain/networks/pools/trades.py">get_range</a>(pool_address, \*, network, \*\*<a href="src/coingecko_sdk/types/onchain/networks/pools/trade_get_range_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/onchain/networks/pools/trade_get_range_response.py">TradeGetRangeResponse</a></code>
 
+### StatsChart
+
+Types:
+
+```python
+from coingecko_sdk.types.onchain.networks import StatsChartGetResponse
+```
+
+Methods:
+
+- <code title="get /onchain/networks/{network}/stats_chart">client.onchain.networks.stats_chart.<a href="./src/coingecko_sdk/resources/onchain/networks/stats_chart.py">get</a>(network, \*\*<a href="src/coingecko_sdk/types/onchain/networks/stats_chart_get_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/onchain/networks/stats_chart_get_response.py">StatsChartGetResponse</a></code>
+
 ### Tokens
 
 Types:
@@ -828,6 +847,18 @@ from coingecko_sdk.types.onchain.wallets import PnlGetResponse
 Methods:
 
 - <code title="get /onchain/wallets/{address}/pnl">client.onchain.wallets.pnl.<a href="./src/coingecko_sdk/resources/onchain/wallets/pnl.py">get</a>(address, \*\*<a href="src/coingecko_sdk/types/onchain/wallets/pnl_get_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/onchain/wallets/pnl_get_response.py">PnlGetResponse</a></code>
+
+### PnlChart
+
+Types:
+
+```python
+from coingecko_sdk.types.onchain.wallets import PnlChartGetResponse
+```
+
+Methods:
+
+- <code title="get /onchain/wallets/{address}/pnl_chart">client.onchain.wallets.pnl_chart.<a href="./src/coingecko_sdk/resources/onchain/wallets/pnl_chart.py">get</a>(address, \*\*<a href="src/coingecko_sdk/types/onchain/wallets/pnl_chart_get_params.py">params</a>) -> <a href="./src/coingecko_sdk/types/onchain/wallets/pnl_chart_get_response.py">PnlChartGetResponse</a></code>
 
 # Ping
 

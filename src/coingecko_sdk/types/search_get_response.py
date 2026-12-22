@@ -1,10 +1,11 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import List, Optional
+from typing_extensions import Literal
 
 from .._models import BaseModel
 
-__all__ = ["SearchGetResponse", "Category", "Coin", "Exchange", "Ico", "NFT"]
+__all__ = ["SearchGetResponse", "Category", "Coin", "Exchange", "Ico", "NFT", "Rwa"]
 
 
 class Category(BaseModel):
@@ -73,6 +74,20 @@ class NFT(BaseModel):
     """NFT collection thumb image URL"""
 
 
+class Rwa(BaseModel):
+    id: str
+    """RWA ID"""
+
+    asset_type: Literal["stock", "commodity", "etf"]
+    """RWA asset type"""
+
+    name: str
+    """RWA name"""
+
+    symbol: str
+    """RWA symbol"""
+
+
 class SearchGetResponse(BaseModel):
     categories: List[Category]
 
@@ -83,3 +98,5 @@ class SearchGetResponse(BaseModel):
     icos: List[Ico]
 
     nfts: List[NFT]
+
+    rwas: List[Rwa]

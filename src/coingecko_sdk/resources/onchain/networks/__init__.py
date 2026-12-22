@@ -48,6 +48,14 @@ from .new_pools import (
     NewPoolsResourceWithStreamingResponse,
     AsyncNewPoolsResourceWithStreamingResponse,
 )
+from .stats_chart import (
+    StatsChartResource,
+    AsyncStatsChartResource,
+    StatsChartResourceWithRawResponse,
+    AsyncStatsChartResourceWithRawResponse,
+    StatsChartResourceWithStreamingResponse,
+    AsyncStatsChartResourceWithStreamingResponse,
+)
 from .trending_pools import (
     TrendingPoolsResource,
     AsyncTrendingPoolsResource,
@@ -76,6 +84,12 @@ __all__ = [
     "AsyncPoolsResourceWithRawResponse",
     "PoolsResourceWithStreamingResponse",
     "AsyncPoolsResourceWithStreamingResponse",
+    "StatsChartResource",
+    "AsyncStatsChartResource",
+    "StatsChartResourceWithRawResponse",
+    "AsyncStatsChartResourceWithRawResponse",
+    "StatsChartResourceWithStreamingResponse",
+    "AsyncStatsChartResourceWithStreamingResponse",
     "TokensResource",
     "AsyncTokensResource",
     "TokensResourceWithRawResponse",

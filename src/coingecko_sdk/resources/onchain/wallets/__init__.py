@@ -24,6 +24,14 @@ from .balances import (
     BalancesResourceWithStreamingResponse,
     AsyncBalancesResourceWithStreamingResponse,
 )
+from .pnl_chart import (
+    PnlChartResource,
+    AsyncPnlChartResource,
+    PnlChartResourceWithRawResponse,
+    AsyncPnlChartResourceWithRawResponse,
+    PnlChartResourceWithStreamingResponse,
+    AsyncPnlChartResourceWithStreamingResponse,
+)
 
 __all__ = [
     "BalancesResource",
@@ -38,6 +46,12 @@ __all__ = [
     "AsyncPnlResourceWithRawResponse",
     "PnlResourceWithStreamingResponse",
     "AsyncPnlResourceWithStreamingResponse",
+    "PnlChartResource",
+    "AsyncPnlChartResource",
+    "PnlChartResourceWithRawResponse",
+    "AsyncPnlChartResourceWithRawResponse",
+    "PnlChartResourceWithStreamingResponse",
+    "AsyncPnlChartResourceWithStreamingResponse",
     "WalletsResource",
     "AsyncWalletsResource",
     "WalletsResourceWithRawResponse",

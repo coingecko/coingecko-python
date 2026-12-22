@@ -31,6 +31,14 @@ from .pools.pools import (
     PoolsResourceWithStreamingResponse,
     AsyncPoolsResourceWithStreamingResponse,
 )
+from .stats_chart import (
+    StatsChartResource,
+    AsyncStatsChartResource,
+    StatsChartResourceWithRawResponse,
+    AsyncStatsChartResourceWithRawResponse,
+    StatsChartResourceWithStreamingResponse,
+    AsyncStatsChartResourceWithStreamingResponse,
+)
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import (
     to_raw_response_wrapper,
@@ -81,6 +89,10 @@ class NetworksResource(SyncAPIResource):
     @cached_property
     def pools(self) -> PoolsResource:
         return PoolsResource(self._client)
+
+    @cached_property
+    def stats_chart(self) -> StatsChartResource:
+        return StatsChartResource(self._client)
 
     @cached_property
     def tokens(self) -> TokensResource:
@@ -163,6 +175,10 @@ class AsyncNetworksResource(AsyncAPIResource):
     @cached_property
     def pools(self) -> AsyncPoolsResource:
         return AsyncPoolsResource(self._client)
+
+    @cached_property
+    def stats_chart(self) -> AsyncStatsChartResource:
+        return AsyncStatsChartResource(self._client)
 
     @cached_property
     def tokens(self) -> AsyncTokensResource:
@@ -254,6 +270,10 @@ class NetworksResourceWithRawResponse:
         return PoolsResourceWithRawResponse(self._networks.pools)
 
     @cached_property
+    def stats_chart(self) -> StatsChartResourceWithRawResponse:
+        return StatsChartResourceWithRawResponse(self._networks.stats_chart)
+
+    @cached_property
     def tokens(self) -> TokensResourceWithRawResponse:
         return TokensResourceWithRawResponse(self._networks.tokens)
 
@@ -285,6 +305,10 @@ class AsyncNetworksResourceWithRawResponse:
     @cached_property
     def pools(self) -> AsyncPoolsResourceWithRawResponse:
         return AsyncPoolsResourceWithRawResponse(self._networks.pools)
+
+    @cached_property
+    def stats_chart(self) -> AsyncStatsChartResourceWithRawResponse:
+        return AsyncStatsChartResourceWithRawResponse(self._networks.stats_chart)
 
     @cached_property
     def tokens(self) -> AsyncTokensResourceWithRawResponse:
@@ -320,6 +344,10 @@ class NetworksResourceWithStreamingResponse:
         return PoolsResourceWithStreamingResponse(self._networks.pools)
 
     @cached_property
+    def stats_chart(self) -> StatsChartResourceWithStreamingResponse:
+        return StatsChartResourceWithStreamingResponse(self._networks.stats_chart)
+
+    @cached_property
     def tokens(self) -> TokensResourceWithStreamingResponse:
         return TokensResourceWithStreamingResponse(self._networks.tokens)
 
@@ -351,6 +379,10 @@ class AsyncNetworksResourceWithStreamingResponse:
     @cached_property
     def pools(self) -> AsyncPoolsResourceWithStreamingResponse:
         return AsyncPoolsResourceWithStreamingResponse(self._networks.pools)
+
+    @cached_property
+    def stats_chart(self) -> AsyncStatsChartResourceWithStreamingResponse:
+        return AsyncStatsChartResourceWithStreamingResponse(self._networks.stats_chart)
 
     @cached_property
     def tokens(self) -> AsyncTokensResourceWithStreamingResponse:

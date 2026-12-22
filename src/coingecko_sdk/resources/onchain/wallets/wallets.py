@@ -18,6 +18,14 @@ from .balances import (
     BalancesResourceWithStreamingResponse,
     AsyncBalancesResourceWithStreamingResponse,
 )
+from .pnl_chart import (
+    PnlChartResource,
+    AsyncPnlChartResource,
+    PnlChartResourceWithRawResponse,
+    AsyncPnlChartResourceWithRawResponse,
+    PnlChartResourceWithStreamingResponse,
+    AsyncPnlChartResourceWithStreamingResponse,
+)
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 
@@ -32,6 +40,10 @@ class WalletsResource(SyncAPIResource):
     @cached_property
     def pnl(self) -> PnlResource:
         return PnlResource(self._client)
+
+    @cached_property
+    def pnl_chart(self) -> PnlChartResource:
+        return PnlChartResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> WalletsResourceWithRawResponse:
@@ -61,6 +73,10 @@ class AsyncWalletsResource(AsyncAPIResource):
     @cached_property
     def pnl(self) -> AsyncPnlResource:
         return AsyncPnlResource(self._client)
+
+    @cached_property
+    def pnl_chart(self) -> AsyncPnlChartResource:
+        return AsyncPnlChartResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncWalletsResourceWithRawResponse:
@@ -94,6 +110,10 @@ class WalletsResourceWithRawResponse:
     def pnl(self) -> PnlResourceWithRawResponse:
         return PnlResourceWithRawResponse(self._wallets.pnl)
 
+    @cached_property
+    def pnl_chart(self) -> PnlChartResourceWithRawResponse:
+        return PnlChartResourceWithRawResponse(self._wallets.pnl_chart)
+
 
 class AsyncWalletsResourceWithRawResponse:
     def __init__(self, wallets: AsyncWalletsResource) -> None:
@@ -106,6 +126,10 @@ class AsyncWalletsResourceWithRawResponse:
     @cached_property
     def pnl(self) -> AsyncPnlResourceWithRawResponse:
         return AsyncPnlResourceWithRawResponse(self._wallets.pnl)
+
+    @cached_property
+    def pnl_chart(self) -> AsyncPnlChartResourceWithRawResponse:
+        return AsyncPnlChartResourceWithRawResponse(self._wallets.pnl_chart)
 
 
 class WalletsResourceWithStreamingResponse:
@@ -120,6 +144,10 @@ class WalletsResourceWithStreamingResponse:
     def pnl(self) -> PnlResourceWithStreamingResponse:
         return PnlResourceWithStreamingResponse(self._wallets.pnl)
 
+    @cached_property
+    def pnl_chart(self) -> PnlChartResourceWithStreamingResponse:
+        return PnlChartResourceWithStreamingResponse(self._wallets.pnl_chart)
+
 
 class AsyncWalletsResourceWithStreamingResponse:
     def __init__(self, wallets: AsyncWalletsResource) -> None:
@@ -132,3 +160,7 @@ class AsyncWalletsResourceWithStreamingResponse:
     @cached_property
     def pnl(self) -> AsyncPnlResourceWithStreamingResponse:
         return AsyncPnlResourceWithStreamingResponse(self._wallets.pnl)
+
+    @cached_property
+    def pnl_chart(self) -> AsyncPnlChartResourceWithStreamingResponse:
+        return AsyncPnlChartResourceWithStreamingResponse(self._wallets.pnl_chart)
