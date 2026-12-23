@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2.0](https://github.com/coingecko/coingecko-python/compare/v5.1.0...v5.2.0) (2026-12-22)
+
+
+### Features
+
+* New Derivative, PnL chart, Unique traders ([2bdf38a](https://github.com/coingecko/coingecko-python/commit/2bdf38adcf3ef7179e828fd6e9c03eed04da1494))
+
 ## [5.1.0](https://github.com/coingecko/coingecko-python/compare/v5.0.0...v5.1.0) (2026-11-16)
 
 
